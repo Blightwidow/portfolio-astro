@@ -2,111 +2,112 @@
   "asOf": "2026-11-24",
   "waveCount": 44,
   "scenarioCount": 187,
-  "droppedShare": 0.0162,
+  "droppedShare": 0.0558,
+  "imputedShare": 0.0152,
   "candidates": [
     {
       "candidate": "Le Pen",
       "party": "RN",
-      "firstRoundMean": 33.9,
-      "firstRoundLow": 26.4,
-      "firstRoundHigh": 41.4,
+      "firstRoundMean": 36.3,
+      "firstRoundLow": 22.2,
+      "firstRoundHigh": 50.9,
       "shareOfScenariosRunning": 1,
-      "qualifyProbability": 0.999,
-      "winProbability": 0.9744,
-      "winProbabilityLowError": 0.982,
-      "winProbabilityHighError": 0.9663
+      "qualifyProbability": 0.975,
+      "winProbability": 0.9515,
+      "winProbabilityLowError": 0.9754,
+      "winProbabilityHighError": 0.9118
     },
     {
       "candidate": "Philippe",
       "party": "HOR",
-      "firstRoundMean": 13.6,
-      "firstRoundLow": 6.6,
-      "firstRoundHigh": 21.4,
-      "shareOfScenariosRunning": 0.703,
-      "qualifyProbability": 0.1668,
-      "winProbability": 0.0176,
-      "winProbabilityLowError": 0.0131,
-      "winProbabilityHighError": 0.0235
+      "firstRoundMean": 13.4,
+      "firstRoundLow": 1.2,
+      "firstRoundHigh": 25.8,
+      "shareOfScenariosRunning": 0.706,
+      "qualifyProbability": 0.204,
+      "winProbability": 0.0264,
+      "winProbabilityLowError": 0.0163,
+      "winProbabilityHighError": 0.0399
     },
     {
       "candidate": "Glucksmann",
       "party": "PP",
-      "firstRoundMean": 11.9,
-      "firstRoundLow": 6.3,
-      "firstRoundHigh": 18.2,
-      "shareOfScenariosRunning": 0.911,
-      "qualifyProbability": 0.1079,
-      "winProbability": 0.0052,
-      "winProbabilityLowError": 0.0029,
-      "winProbabilityHighError": 0.0061
+      "firstRoundMean": 11.6,
+      "firstRoundLow": 0.5,
+      "firstRoundHigh": 22.7,
+      "shareOfScenariosRunning": 0.909,
+      "qualifyProbability": 0.175,
+      "winProbability": 0.0138,
+      "winProbabilityLowError": 0.0053,
+      "winProbabilityHighError": 0.0281
     },
     {
       "candidate": "Attal",
       "party": "RE",
-      "firstRoundMean": 7.5,
-      "firstRoundLow": 1.7,
-      "firstRoundHigh": 15.4,
-      "shareOfScenariosRunning": 0.604,
-      "qualifyProbability": 0.0211,
-      "winProbability": 0.0017,
-      "winProbabilityLowError": 0.0007,
-      "winProbabilityHighError": 0.0025
-    },
-    {
-      "candidate": "Mélenchon",
-      "party": "LFI",
-      "firstRoundMean": 17.4,
-      "firstRoundLow": 11.5,
-      "firstRoundHigh": 23.5,
-      "shareOfScenariosRunning": 1,
-      "qualifyProbability": 0.6975,
-      "winProbability": 0.0008,
-      "winProbabilityLowError": 0.0012,
-      "winProbabilityHighError": 0.0009
+      "firstRoundMean": 7.2,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 18.3,
+      "shareOfScenariosRunning": 0.603,
+      "qualifyProbability": 0.0442,
+      "winProbability": 0.0047,
+      "winProbabilityLowError": 0.0018,
+      "winProbabilityHighError": 0.0096
     },
     {
       "candidate": "Retailleau",
       "party": "LR",
-      "firstRoundMean": 6.7,
-      "firstRoundLow": 2.1,
-      "firstRoundHigh": 12.3,
-      "shareOfScenariosRunning": 0.921,
-      "qualifyProbability": 0.0073,
+      "firstRoundMean": 6.3,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 15.3,
+      "shareOfScenariosRunning": 0.922,
+      "qualifyProbability": 0.0327,
+      "winProbability": 0.0025,
+      "winProbabilityLowError": 0.0005,
+      "winProbabilityHighError": 0.0082
+    },
+    {
+      "candidate": "Mélenchon",
+      "party": "LFI",
+      "firstRoundMean": 17.5,
+      "firstRoundLow": 5,
+      "firstRoundHigh": 29.5,
+      "shareOfScenariosRunning": 1,
+      "qualifyProbability": 0.5668,
+      "winProbability": 0.0008,
+      "winProbabilityLowError": 0.0007,
+      "winProbabilityHighError": 0.0015
+    },
+    {
+      "candidate": "Hollande",
+      "party": "PS",
+      "firstRoundMean": 7,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 15.5,
+      "shareOfScenariosRunning": 0.063,
+      "qualifyProbability": 0.0022,
       "winProbability": 0.0002,
-      "winProbabilityLowError": 0.0001,
+      "winProbabilityLowError": 0,
       "winProbabilityHighError": 0.0007
     },
     {
       "candidate": "Lisnard",
       "party": "NF",
-      "firstRoundMean": 8.7,
-      "firstRoundLow": 2.6,
-      "firstRoundHigh": 14.2,
-      "shareOfScenariosRunning": 0.493,
+      "firstRoundMean": 7.5,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 15.5,
+      "shareOfScenariosRunning": 0.476,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
       "winProbabilityHighError": 0
     },
     {
-      "candidate": "Hollande",
-      "party": "PS",
-      "firstRoundMean": 7.5,
-      "firstRoundLow": 3,
-      "firstRoundHigh": 12.2,
-      "shareOfScenariosRunning": 0.062,
-      "qualifyProbability": 0.0004,
-      "winProbability": 0,
-      "winProbabilityLowError": 0,
-      "winProbabilityHighError": 0.0001
-    },
-    {
       "candidate": "Riner",
       "party": "",
-      "firstRoundMean": 3.9,
-      "firstRoundLow": 0.6,
-      "firstRoundHigh": 7.1,
-      "shareOfScenariosRunning": 0.12,
+      "firstRoundMean": 3.5,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 9.2,
+      "shareOfScenariosRunning": 0.113,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
@@ -115,9 +116,9 @@
     {
       "candidate": "Zemmour",
       "party": "REC",
-      "firstRoundMean": 3.7,
-      "firstRoundLow": 0.6,
-      "firstRoundHigh": 7,
+      "firstRoundMean": 3.4,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 9.1,
       "shareOfScenariosRunning": 0.995,
       "qualifyProbability": 0,
       "winProbability": 0,
@@ -127,10 +128,10 @@
     {
       "candidate": "Tondelier",
       "party": "LE",
-      "firstRoundMean": 2.9,
+      "firstRoundMean": 2.7,
       "firstRoundLow": 0,
-      "firstRoundHigh": 6.3,
-      "shareOfScenariosRunning": 0.947,
+      "firstRoundHigh": 7.9,
+      "shareOfScenariosRunning": 0.946,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
@@ -139,10 +140,10 @@
     {
       "candidate": "Ruffin",
       "party": "D!",
-      "firstRoundMean": 2.4,
+      "firstRoundMean": 2.3,
       "firstRoundLow": 0,
-      "firstRoundHigh": 5.5,
-      "shareOfScenariosRunning": 0.063,
+      "firstRoundHigh": 6.9,
+      "shareOfScenariosRunning": 0.061,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
@@ -151,22 +152,10 @@
     {
       "candidate": "Roussel",
       "party": "PCF",
-      "firstRoundMean": 2.1,
-      "firstRoundLow": 0,
-      "firstRoundHigh": 4.6,
-      "shareOfScenariosRunning": 0.99,
-      "qualifyProbability": 0,
-      "winProbability": 0,
-      "winProbabilityLowError": 0,
-      "winProbabilityHighError": 0
-    },
-    {
-      "candidate": "Dupont-Aignan",
-      "party": "DLF",
       "firstRoundMean": 2,
       "firstRoundLow": 0,
-      "firstRoundHigh": 4.5,
-      "shareOfScenariosRunning": 0.975,
+      "firstRoundHigh": 6.1,
+      "shareOfScenariosRunning": 0.989,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
@@ -177,8 +166,20 @@
       "party": "LFH",
       "firstRoundMean": 2,
       "firstRoundLow": 0,
-      "firstRoundHigh": 4.6,
-      "shareOfScenariosRunning": 0.181,
+      "firstRoundHigh": 6.1,
+      "shareOfScenariosRunning": 0.176,
+      "qualifyProbability": 0,
+      "winProbability": 0,
+      "winProbabilityLowError": 0,
+      "winProbabilityHighError": 0
+    },
+    {
+      "candidate": "Dupont-Aignan",
+      "party": "DLF",
+      "firstRoundMean": 1.9,
+      "firstRoundLow": 0,
+      "firstRoundHigh": 6,
+      "shareOfScenariosRunning": 0.974,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
@@ -189,7 +190,7 @@
       "party": "LO",
       "firstRoundMean": 0.9,
       "firstRoundLow": 0,
-      "firstRoundHigh": 2.3,
+      "firstRoundHigh": 3.2,
       "shareOfScenariosRunning": 0.942,
       "qualifyProbability": 0,
       "winProbability": 0,
@@ -199,10 +200,10 @@
     {
       "candidate": "Bouamrane",
       "party": "",
-      "firstRoundMean": 0.7,
+      "firstRoundMean": 0.8,
       "firstRoundLow": 0,
-      "firstRoundHigh": 2,
-      "shareOfScenariosRunning": 0.096,
+      "firstRoundHigh": 2.8,
+      "shareOfScenariosRunning": 0.097,
       "qualifyProbability": 0,
       "winProbability": 0,
       "winProbabilityLowError": 0,
@@ -215,143 +216,299 @@
         "Le Pen",
         "Mélenchon"
       ],
-      "probability": 0.6965,
-      "firstCandidateWinProbability": 0.9989
+      "probability": 0.5456,
+      "firstCandidateWinProbability": 0.9994
     },
     {
       "candidates": [
         "Le Pen",
         "Philippe"
       ],
-      "probability": 0.1658,
-      "firstCandidateWinProbability": 0.8999
+      "probability": 0.1915,
+      "firstCandidateWinProbability": 0.922
     },
     {
       "candidates": [
         "Glucksmann",
         "Le Pen"
       ],
-      "probability": 0.1079,
-      "firstCandidateWinProbability": 0.0477
+      "probability": 0.1639,
+      "firstCandidateWinProbability": 0.0302
     },
     {
       "candidates": [
         "Attal",
         "Le Pen"
       ],
-      "probability": 0.0211,
-      "firstCandidateWinProbability": 0.0829
+      "probability": 0.0415,
+      "firstCandidateWinProbability": 0.055
     },
     {
       "candidates": [
         "Le Pen",
         "Retailleau"
       ],
-      "probability": 0.0073,
-      "firstCandidateWinProbability": 0.9678
+      "probability": 0.0303,
+      "firstCandidateWinProbability": 0.9719
     },
     {
       "candidates": [
         "Mélenchon",
         "Philippe"
       ],
-      "probability": 0.001,
-      "firstCandidateWinProbability": 0.0148
+      "probability": 0.0099,
+      "firstCandidateWinProbability": 0.0043
+    },
+    {
+      "candidates": [
+        "Glucksmann",
+        "Mélenchon"
+      ],
+      "probability": 0.0079,
+      "firstCandidateWinProbability": 0.956
+    },
+    {
+      "candidates": [
+        "Glucksmann",
+        "Philippe"
+      ],
+      "probability": 0.0021,
+      "firstCandidateWinProbability": 0.3797
     },
     {
       "candidates": [
         "Hollande",
         "Le Pen"
       ],
+      "probability": 0.0021,
+      "firstCandidateWinProbability": 0.0356
+    },
+    {
+      "candidates": [
+        "Attal",
+        "Mélenchon"
+      ],
+      "probability": 0.0019,
+      "firstCandidateWinProbability": 0.9805
+    },
+    {
+      "candidates": [
+        "Mélenchon",
+        "Retailleau"
+      ],
+      "probability": 0.0013,
+      "firstCandidateWinProbability": 0.0593
+    },
+    {
+      "candidates": [
+        "Attal",
+        "Glucksmann"
+      ],
+      "probability": 0.0006,
+      "firstCandidateWinProbability": 0.6481
+    },
+    {
+      "candidates": [
+        "Glucksmann",
+        "Retailleau"
+      ],
+      "probability": 0.0005,
+      "firstCandidateWinProbability": 0.5333
+    },
+    {
+      "candidates": [
+        "Philippe",
+        "Retailleau"
+      ],
       "probability": 0.0004,
-      "firstCandidateWinProbability": 0.0857
+      "firstCandidateWinProbability": 0.7067
+    },
+    {
+      "candidates": [
+        "Attal",
+        "Retailleau"
+      ],
+      "probability": 0.0002,
+      "firstCandidateWinProbability": 0.6129
+    },
+    {
+      "candidates": [
+        "Attal",
+        "Philippe"
+      ],
+      "probability": 0.0001,
+      "firstCandidateWinProbability": 0.4615
+    },
+    {
+      "candidates": [
+        "Hollande",
+        "Mélenchon"
+      ],
+      "probability": 0.0001,
+      "firstCandidateWinProbability": 1
+    },
+    {
+      "candidates": [
+        "Hollande",
+        "Philippe"
+      ],
+      "probability": 0,
+      "firstCandidateWinProbability": 0.5556
+    },
+    {
+      "candidates": [
+        "Hollande",
+        "Retailleau"
+      ],
+      "probability": 0,
+      "firstCandidateWinProbability": 0
     }
   ],
   "sensitivity": [
     {
       "runoffErrorStandardDeviation": 3,
       "lePenPollOverstatement": 0,
-      "lePenWinProbability": 0.991
+      "lePenWinProbability": 0.9683
     },
     {
       "runoffErrorStandardDeviation": 3,
       "lePenPollOverstatement": 2,
-      "lePenWinProbability": 0.9727
+      "lePenWinProbability": 0.9495
     },
     {
       "runoffErrorStandardDeviation": 3,
       "lePenPollOverstatement": 4,
-      "lePenWinProbability": 0.9238
+      "lePenWinProbability": 0.8845
     },
     {
       "runoffErrorStandardDeviation": 4.5,
       "lePenPollOverstatement": 0,
-      "lePenWinProbability": 0.9744
+      "lePenWinProbability": 0.9515
     },
     {
       "runoffErrorStandardDeviation": 4.5,
       "lePenPollOverstatement": 2,
-      "lePenWinProbability": 0.9475
+      "lePenWinProbability": 0.9179
     },
     {
       "runoffErrorStandardDeviation": 4.5,
       "lePenPollOverstatement": 4,
-      "lePenWinProbability": 0.9006
+      "lePenWinProbability": 0.8505
     },
     {
       "runoffErrorStandardDeviation": 6,
       "lePenPollOverstatement": 0,
-      "lePenWinProbability": 0.9557
+      "lePenWinProbability": 0.9295
     },
     {
       "runoffErrorStandardDeviation": 6,
       "lePenPollOverstatement": 2,
-      "lePenWinProbability": 0.925
+      "lePenWinProbability": 0.8884
     },
     {
       "runoffErrorStandardDeviation": 6,
       "lePenPollOverstatement": 4,
-      "lePenWinProbability": 0.881
+      "lePenWinProbability": 0.8267
     },
     {
       "runoffErrorStandardDeviation": 8,
       "lePenPollOverstatement": 0,
-      "lePenWinProbability": 0.9286
+      "lePenWinProbability": 0.899
     },
     {
       "runoffErrorStandardDeviation": 8,
       "lePenPollOverstatement": 2,
-      "lePenWinProbability": 0.896
+      "lePenWinProbability": 0.8556
     },
     {
       "runoffErrorStandardDeviation": 8,
       "lePenPollOverstatement": 4,
-      "lePenWinProbability": 0.854
+      "lePenWinProbability": 0.8002
     }
   ],
   "history": [
     {
+      "date": "2026-07-08",
+      "candidates": {
+        "Attal": {
+          "winProbability": 0.0631,
+          "low": 0.0438,
+          "high": 0.1133
+        },
+        "Le Pen": {
+          "winProbability": 0.7805,
+          "low": 0.6126,
+          "high": 0.8286
+        },
+        "Mélenchon": {
+          "winProbability": 0.0068,
+          "low": 0.0013,
+          "high": 0.0597
+        },
+        "Philippe": {
+          "winProbability": 0.1495,
+          "low": 0.1263,
+          "high": 0.2436
+        }
+      }
+    },
+    {
+      "date": "2026-07-09",
+      "candidates": {
+        "Attal": {
+          "winProbability": 0.0578,
+          "low": 0.0386,
+          "high": 0.107
+        },
+        "Le Pen": {
+          "winProbability": 0.7694,
+          "low": 0.5982,
+          "high": 0.8217
+        },
+        "Mélenchon": {
+          "winProbability": 0.0064,
+          "low": 0.0015,
+          "high": 0.0571
+        },
+        "Philippe": {
+          "winProbability": 0.1664,
+          "low": 0.1382,
+          "high": 0.2708
+        }
+      }
+    },
+    {
       "date": "2026-07-10",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0185,
-          "low": 0.0072,
-          "high": 0.0721
+          "winProbability": 0.0307,
+          "low": 0.0204,
+          "high": 0.0736
+        },
+        "Glucksmann": {
+          "winProbability": 0.0167,
+          "low": 0.01,
+          "high": 0.0409
         },
         "Le Pen": {
-          "winProbability": 0.8407,
-          "low": 0.558,
-          "high": 0.8987
+          "winProbability": 0.7991,
+          "low": 0.6003,
+          "high": 0.8534
         },
         "Mélenchon": {
-          "winProbability": 0.0004,
-          "low": 0,
-          "high": 0.0111
+          "winProbability": 0.0021,
+          "low": 0.0004,
+          "high": 0.0224
         },
         "Philippe": {
-          "winProbability": 0.1404,
-          "low": 0.0941,
-          "high": 0.3789
+          "winProbability": 0.1315,
+          "low": 0.102,
+          "high": 0.2693
+        },
+        "Retailleau": {
+          "winProbability": 0.0199,
+          "low": 0.0138,
+          "high": 0.0385
         }
       }
     },
@@ -359,24 +516,34 @@
       "date": "2026-07-24",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0141,
-          "low": 0.0051,
-          "high": 0.0629
+          "winProbability": 0.0279,
+          "low": 0.0193,
+          "high": 0.0686
+        },
+        "Glucksmann": {
+          "winProbability": 0.0218,
+          "low": 0.0137,
+          "high": 0.0451
         },
         "Le Pen": {
-          "winProbability": 0.8584,
-          "low": 0.6134,
-          "high": 0.9093
+          "winProbability": 0.8031,
+          "low": 0.6061,
+          "high": 0.8558
         },
         "Mélenchon": {
-          "winProbability": 0.0009,
-          "low": 0.0002,
-          "high": 0.0215
+          "winProbability": 0.004,
+          "low": 0.0011,
+          "high": 0.0359
         },
         "Philippe": {
-          "winProbability": 0.1266,
-          "low": 0.0853,
-          "high": 0.3378
+          "winProbability": 0.1246,
+          "low": 0.0984,
+          "high": 0.2523
+        },
+        "Retailleau": {
+          "winProbability": 0.0186,
+          "low": 0.0117,
+          "high": 0.0369
         }
       }
     },
@@ -384,24 +551,34 @@
       "date": "2026-08-19",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0102,
-          "low": 0.0029,
-          "high": 0.0518
+          "winProbability": 0.0225,
+          "low": 0.0145,
+          "high": 0.0635
+        },
+        "Glucksmann": {
+          "winProbability": 0.019,
+          "low": 0.0114,
+          "high": 0.041
         },
         "Le Pen": {
-          "winProbability": 0.9071,
-          "low": 0.706,
-          "high": 0.9532
+          "winProbability": 0.8493,
+          "low": 0.6522,
+          "high": 0.8994
         },
         "Mélenchon": {
-          "winProbability": 0.0009,
-          "low": 0.0002,
-          "high": 0.021
+          "winProbability": 0.003,
+          "low": 0.0007,
+          "high": 0.0294
         },
         "Philippe": {
-          "winProbability": 0.0818,
-          "low": 0.0437,
-          "high": 0.2516
+          "winProbability": 0.0913,
+          "low": 0.0645,
+          "high": 0.2073
+        },
+        "Retailleau": {
+          "winProbability": 0.0148,
+          "low": 0.0094,
+          "high": 0.0301
         }
       }
     },
@@ -409,34 +586,39 @@
       "date": "2026-08-25",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0101,
-          "low": 0.0027,
-          "high": 0.0434
+          "winProbability": 0.0218,
+          "low": 0.0147,
+          "high": 0.0586
         },
         "Glucksmann": {
-          "winProbability": 0.0049,
-          "low": 0.0021,
-          "high": 0.0262
+          "winProbability": 0.0201,
+          "low": 0.0134,
+          "high": 0.0543
+        },
+        "Hollande": {
+          "winProbability": 0.0043,
+          "low": 0.0034,
+          "high": 0.0072
         },
         "Le Pen": {
-          "winProbability": 0.9002,
-          "low": 0.6954,
-          "high": 0.9455
+          "winProbability": 0.8502,
+          "low": 0.6488,
+          "high": 0.8942
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
-          "low": 0.0001,
-          "high": 0.0203
+          "winProbability": 0.0027,
+          "low": 0.0006,
+          "high": 0.0266
         },
         "Philippe": {
-          "winProbability": 0.0835,
-          "low": 0.0494,
-          "high": 0.2495
+          "winProbability": 0.093,
+          "low": 0.0686,
+          "high": 0.2098
         },
         "Retailleau": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0041
+          "winProbability": 0.0078,
+          "low": 0.0051,
+          "high": 0.0235
         }
       }
     },
@@ -444,34 +626,39 @@
       "date": "2026-08-28",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0081,
-          "low": 0.0022,
-          "high": 0.042
+          "winProbability": 0.019,
+          "low": 0.0113,
+          "high": 0.0526
         },
         "Glucksmann": {
-          "winProbability": 0.0044,
-          "low": 0.001,
-          "high": 0.0269
+          "winProbability": 0.0178,
+          "low": 0.0117,
+          "high": 0.0532
+        },
+        "Hollande": {
+          "winProbability": 0.0051,
+          "low": 0.0036,
+          "high": 0.0081
         },
         "Le Pen": {
-          "winProbability": 0.8959,
-          "low": 0.684,
-          "high": 0.9414
+          "winProbability": 0.8497,
+          "low": 0.6484,
+          "high": 0.8953
         },
         "Mélenchon": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0153
+          "winProbability": 0.0022,
+          "low": 0.0007,
+          "high": 0.023
         },
         "Philippe": {
-          "winProbability": 0.0905,
-          "low": 0.0551,
-          "high": 0.2721
+          "winProbability": 0.0988,
+          "low": 0.0715,
+          "high": 0.2236
         },
         "Retailleau": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0041
+          "winProbability": 0.0075,
+          "low": 0.0059,
+          "high": 0.0242
         }
       }
     },
@@ -479,34 +666,39 @@
       "date": "2026-09-01",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0074,
-          "low": 0.0024,
-          "high": 0.0385
+          "winProbability": 0.0182,
+          "low": 0.0113,
+          "high": 0.0506
         },
         "Glucksmann": {
-          "winProbability": 0.004,
-          "low": 0.0011,
-          "high": 0.0242
+          "winProbability": 0.0193,
+          "low": 0.0126,
+          "high": 0.054
+        },
+        "Hollande": {
+          "winProbability": 0.0042,
+          "low": 0.0032,
+          "high": 0.007
         },
         "Le Pen": {
-          "winProbability": 0.8995,
-          "low": 0.6978,
-          "high": 0.942
+          "winProbability": 0.8485,
+          "low": 0.6521,
+          "high": 0.8925
         },
         "Mélenchon": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0163
+          "winProbability": 0.0022,
+          "low": 0.0003,
+          "high": 0.0225
         },
         "Philippe": {
-          "winProbability": 0.0882,
-          "low": 0.0544,
-          "high": 0.2612
+          "winProbability": 0.0999,
+          "low": 0.075,
+          "high": 0.2253
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0037
+          "winProbability": 0.0076,
+          "low": 0.005,
+          "high": 0.022
         }
       }
     },
@@ -514,34 +706,39 @@
       "date": "2026-09-02",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0076,
-          "low": 0.0023,
-          "high": 0.0368
+          "winProbability": 0.0187,
+          "low": 0.0121,
+          "high": 0.0539
         },
         "Glucksmann": {
-          "winProbability": 0.0043,
-          "low": 0.001,
-          "high": 0.0246
+          "winProbability": 0.018,
+          "low": 0.0125,
+          "high": 0.0509
+        },
+        "Hollande": {
+          "winProbability": 0.0034,
+          "low": 0.0024,
+          "high": 0.0064
         },
         "Le Pen": {
-          "winProbability": 0.8966,
-          "low": 0.6918,
-          "high": 0.9404
+          "winProbability": 0.8479,
+          "low": 0.6464,
+          "high": 0.8916
         },
         "Mélenchon": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0159
+          "winProbability": 0.0021,
+          "low": 0.0005,
+          "high": 0.0231
         },
         "Philippe": {
-          "winProbability": 0.0906,
-          "low": 0.056,
-          "high": 0.2707
+          "winProbability": 0.1025,
+          "low": 0.0753,
+          "high": 0.2299
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0034
+          "winProbability": 0.0073,
+          "low": 0.0055,
+          "high": 0.0227
         }
       }
     },
@@ -549,34 +746,39 @@
       "date": "2026-09-03",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0073,
-          "low": 0.0025,
-          "high": 0.0365
+          "winProbability": 0.0181,
+          "low": 0.0111,
+          "high": 0.0514
         },
         "Glucksmann": {
-          "winProbability": 0.0043,
-          "low": 0.0013,
-          "high": 0.0247
+          "winProbability": 0.0186,
+          "low": 0.0123,
+          "high": 0.0541
+        },
+        "Hollande": {
+          "winProbability": 0.0027,
+          "low": 0.002,
+          "high": 0.0049
         },
         "Le Pen": {
-          "winProbability": 0.8926,
-          "low": 0.6852,
-          "high": 0.9359
+          "winProbability": 0.8456,
+          "low": 0.6458,
+          "high": 0.8882
         },
         "Mélenchon": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0172
+          "winProbability": 0.0023,
+          "low": 0.0009,
+          "high": 0.0251
         },
         "Philippe": {
-          "winProbability": 0.0946,
-          "low": 0.0601,
-          "high": 0.2759
+          "winProbability": 0.1058,
+          "low": 0.0804,
+          "high": 0.2333
         },
         "Retailleau": {
-          "winProbability": 0.0006,
-          "low": 0.0002,
-          "high": 0.0038
+          "winProbability": 0.0069,
+          "low": 0.0052,
+          "high": 0.0219
         }
       }
     },
@@ -584,34 +786,39 @@
       "date": "2026-09-04",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0064,
-          "low": 0.0022,
-          "high": 0.0314
+          "winProbability": 0.0168,
+          "low": 0.0117,
+          "high": 0.0486
         },
         "Glucksmann": {
-          "winProbability": 0.0045,
-          "low": 0.0011,
-          "high": 0.026
+          "winProbability": 0.0196,
+          "low": 0.0137,
+          "high": 0.0582
+        },
+        "Hollande": {
+          "winProbability": 0.0025,
+          "low": 0.0017,
+          "high": 0.0044
         },
         "Le Pen": {
-          "winProbability": 0.893,
-          "low": 0.6893,
-          "high": 0.9367
+          "winProbability": 0.8451,
+          "low": 0.645,
+          "high": 0.8864
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
-          "low": 0.0002,
-          "high": 0.019
+          "winProbability": 0.0022,
+          "low": 0.0005,
+          "high": 0.0246
         },
         "Philippe": {
-          "winProbability": 0.0951,
-          "low": 0.0597,
-          "high": 0.2745
+          "winProbability": 0.1067,
+          "low": 0.0809,
+          "high": 0.2366
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0032
+          "winProbability": 0.0071,
+          "low": 0.005,
+          "high": 0.0209
         }
       }
     },
@@ -619,34 +826,39 @@
       "date": "2026-09-09",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0067,
-          "low": 0.0021,
-          "high": 0.0344
+          "winProbability": 0.0168,
+          "low": 0.0114,
+          "high": 0.0476
         },
         "Glucksmann": {
-          "winProbability": 0.0043,
-          "low": 0.0012,
-          "high": 0.025
+          "winProbability": 0.0181,
+          "low": 0.0122,
+          "high": 0.0549
+        },
+        "Hollande": {
+          "winProbability": 0.0017,
+          "low": 0.0013,
+          "high": 0.0028
         },
         "Le Pen": {
-          "winProbability": 0.893,
-          "low": 0.689,
-          "high": 0.9371
+          "winProbability": 0.8487,
+          "low": 0.6466,
+          "high": 0.8914
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
-          "low": 0.0002,
-          "high": 0.0183
+          "winProbability": 0.0022,
+          "low": 0.0005,
+          "high": 0.0237
         },
         "Philippe": {
-          "winProbability": 0.0947,
-          "low": 0.0593,
-          "high": 0.2738
+          "winProbability": 0.1047,
+          "low": 0.0773,
+          "high": 0.2394
         },
         "Retailleau": {
-          "winProbability": 0.0007,
-          "low": 0.0001,
-          "high": 0.0048
+          "winProbability": 0.0078,
+          "low": 0.0059,
+          "high": 0.0242
         }
       }
     },
@@ -654,34 +866,39 @@
       "date": "2026-09-10",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0065,
-          "low": 0.002,
-          "high": 0.0308
+          "winProbability": 0.0162,
+          "low": 0.0099,
+          "high": 0.0493
         },
         "Glucksmann": {
-          "winProbability": 0.0036,
-          "low": 0.0011,
-          "high": 0.0215
+          "winProbability": 0.0157,
+          "low": 0.0103,
+          "high": 0.048
+        },
+        "Hollande": {
+          "winProbability": 0.0024,
+          "low": 0.0015,
+          "high": 0.0039
         },
         "Le Pen": {
-          "winProbability": 0.9175,
-          "low": 0.7201,
-          "high": 0.9595
+          "winProbability": 0.8701,
+          "low": 0.6646,
+          "high": 0.9124
         },
         "Mélenchon": {
-          "winProbability": 0.0008,
-          "low": 0.0001,
-          "high": 0.02
+          "winProbability": 0.0024,
+          "low": 0.0004,
+          "high": 0.0247
         },
         "Philippe": {
-          "winProbability": 0.0711,
-          "low": 0.0372,
-          "high": 0.2249
+          "winProbability": 0.0861,
+          "low": 0.06,
+          "high": 0.2062
         },
         "Retailleau": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0043
+          "winProbability": 0.0072,
+          "low": 0.0054,
+          "high": 0.0235
         }
       }
     },
@@ -689,34 +906,39 @@
       "date": "2026-09-11",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0058,
-          "low": 0.0021,
-          "high": 0.0287
+          "winProbability": 0.0154,
+          "low": 0.0106,
+          "high": 0.0454
         },
         "Glucksmann": {
-          "winProbability": 0.0033,
-          "low": 0.001,
-          "high": 0.0193
+          "winProbability": 0.0159,
+          "low": 0.01,
+          "high": 0.0467
+        },
+        "Hollande": {
+          "winProbability": 0.002,
+          "low": 0.0014,
+          "high": 0.0036
         },
         "Le Pen": {
-          "winProbability": 0.9212,
-          "low": 0.7305,
-          "high": 0.9601
+          "winProbability": 0.871,
+          "low": 0.6714,
+          "high": 0.9139
         },
         "Mélenchon": {
-          "winProbability": 0.0008,
-          "low": 0.0001,
-          "high": 0.0208
+          "winProbability": 0.0023,
+          "low": 0.0004,
+          "high": 0.0254
         },
         "Philippe": {
-          "winProbability": 0.0685,
-          "low": 0.0366,
-          "high": 0.2182
+          "winProbability": 0.0866,
+          "low": 0.0586,
+          "high": 0.2034
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.004
+          "winProbability": 0.0068,
+          "low": 0.005,
+          "high": 0.023
         }
       }
     },
@@ -724,34 +946,39 @@
       "date": "2026-09-16",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0056,
-          "low": 0.0017,
-          "high": 0.0263
+          "winProbability": 0.015,
+          "low": 0.0092,
+          "high": 0.0424
         },
         "Glucksmann": {
-          "winProbability": 0.0032,
-          "low": 0.0009,
-          "high": 0.019
+          "winProbability": 0.016,
+          "low": 0.0109,
+          "high": 0.0473
+        },
+        "Hollande": {
+          "winProbability": 0.0024,
+          "low": 0.0019,
+          "high": 0.004
         },
         "Le Pen": {
-          "winProbability": 0.922,
-          "low": 0.7321,
-          "high": 0.9607
+          "winProbability": 0.8708,
+          "low": 0.6717,
+          "high": 0.9133
         },
         "Mélenchon": {
-          "winProbability": 0.0008,
-          "low": 0.0001,
-          "high": 0.0215
+          "winProbability": 0.0022,
+          "low": 0.0004,
+          "high": 0.0242
         },
         "Philippe": {
-          "winProbability": 0.0679,
-          "low": 0.0365,
-          "high": 0.2183
+          "winProbability": 0.0873,
+          "low": 0.0593,
+          "high": 0.2098
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0039
+          "winProbability": 0.0064,
+          "low": 0.0051,
+          "high": 0.0202
         }
       }
     },
@@ -759,34 +986,39 @@
       "date": "2026-09-21",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0047,
-          "low": 0.0015,
-          "high": 0.0271
+          "winProbability": 0.0137,
+          "low": 0.009,
+          "high": 0.0415
         },
         "Glucksmann": {
-          "winProbability": 0.0021,
-          "low": 0.0005,
-          "high": 0.0156
+          "winProbability": 0.0121,
+          "low": 0.0085,
+          "high": 0.0367
+        },
+        "Hollande": {
+          "winProbability": 0.0017,
+          "low": 0.0011,
+          "high": 0.0033
         },
         "Le Pen": {
-          "winProbability": 0.9325,
-          "low": 0.7504,
-          "high": 0.9683
+          "winProbability": 0.8835,
+          "low": 0.6925,
+          "high": 0.9245
         },
         "Mélenchon": {
-          "winProbability": 0.0011,
-          "low": 0.0002,
-          "high": 0.0248
+          "winProbability": 0.0026,
+          "low": 0.0005,
+          "high": 0.0283
         },
         "Philippe": {
-          "winProbability": 0.0591,
-          "low": 0.0294,
-          "high": 0.1886
+          "winProbability": 0.0794,
+          "low": 0.0512,
+          "high": 0.1884
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0002,
-          "high": 0.004
+          "winProbability": 0.0068,
+          "low": 0.0051,
+          "high": 0.0215
         }
       }
     },
@@ -794,34 +1026,39 @@
       "date": "2026-09-24",
       "candidates": {
         "Attal": {
-          "winProbability": 0.005,
-          "low": 0.0018,
-          "high": 0.0256
+          "winProbability": 0.0134,
+          "low": 0.0084,
+          "high": 0.0417
         },
         "Glucksmann": {
-          "winProbability": 0.0019,
-          "low": 0.0006,
-          "high": 0.0146
+          "winProbability": 0.0115,
+          "low": 0.0083,
+          "high": 0.0384
+        },
+        "Hollande": {
+          "winProbability": 0.0018,
+          "low": 0.0011,
+          "high": 0.0039
         },
         "Le Pen": {
-          "winProbability": 0.9463,
-          "low": 0.7695,
-          "high": 0.9778
+          "winProbability": 0.8985,
+          "low": 0.7063,
+          "high": 0.9352
         },
         "Mélenchon": {
-          "winProbability": 0.0009,
-          "low": 0.0002,
-          "high": 0.0235
+          "winProbability": 0.0024,
+          "low": 0.0006,
+          "high": 0.0254
         },
         "Philippe": {
-          "winProbability": 0.0454,
-          "low": 0.0195,
-          "high": 0.1629
+          "winProbability": 0.0655,
+          "low": 0.0413,
+          "high": 0.1626
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0038
+          "winProbability": 0.007,
+          "low": 0.005,
+          "high": 0.0218
         }
       }
     },
@@ -829,34 +1066,39 @@
       "date": "2026-09-29",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0046,
-          "low": 0.0014,
-          "high": 0.0248
+          "winProbability": 0.0134,
+          "low": 0.0084,
+          "high": 0.042
         },
         "Glucksmann": {
+          "winProbability": 0.0108,
+          "low": 0.0078,
+          "high": 0.0345
+        },
+        "Hollande": {
           "winProbability": 0.0019,
-          "low": 0.0004,
-          "high": 0.0144
+          "low": 0.0016,
+          "high": 0.0037
         },
         "Le Pen": {
-          "winProbability": 0.9429,
-          "low": 0.7626,
-          "high": 0.9769
+          "winProbability": 0.8971,
+          "low": 0.7022,
+          "high": 0.9345
         },
         "Mélenchon": {
-          "winProbability": 0.0008,
-          "low": 0.0002,
-          "high": 0.0214
+          "winProbability": 0.002,
+          "low": 0.0004,
+          "high": 0.0251
         },
         "Philippe": {
-          "winProbability": 0.0494,
-          "low": 0.021,
-          "high": 0.1728
+          "winProbability": 0.0684,
+          "low": 0.043,
+          "high": 0.1722
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0039
+          "winProbability": 0.0064,
+          "low": 0.0042,
+          "high": 0.0204
         }
       }
     },
@@ -864,34 +1106,39 @@
       "date": "2026-10-07",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0043,
-          "low": 0.0011,
-          "high": 0.023
+          "winProbability": 0.0121,
+          "low": 0.0073,
+          "high": 0.0392
         },
         "Glucksmann": {
-          "winProbability": 0.0017,
-          "low": 0.0005,
-          "high": 0.0137
+          "winProbability": 0.0105,
+          "low": 0.0075,
+          "high": 0.0347
+        },
+        "Hollande": {
+          "winProbability": 0.0014,
+          "low": 0.001,
+          "high": 0.0028
         },
         "Le Pen": {
-          "winProbability": 0.9411,
-          "low": 0.7673,
-          "high": 0.9747
+          "winProbability": 0.9012,
+          "low": 0.7106,
+          "high": 0.9383
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
-          "low": 0.0002,
-          "high": 0.0215
+          "winProbability": 0.0019,
+          "low": 0.0005,
+          "high": 0.0216
         },
         "Philippe": {
-          "winProbability": 0.0516,
-          "low": 0.0235,
-          "high": 0.1709
+          "winProbability": 0.0674,
+          "low": 0.0413,
+          "high": 0.1728
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0,
-          "high": 0.0037
+          "winProbability": 0.0055,
+          "low": 0.0041,
+          "high": 0.0206
         }
       }
     },
@@ -899,34 +1146,39 @@
       "date": "2026-10-08",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0043,
-          "low": 0.0011,
-          "high": 0.0236
+          "winProbability": 0.012,
+          "low": 0.0078,
+          "high": 0.038
         },
         "Glucksmann": {
+          "winProbability": 0.0098,
+          "low": 0.0073,
+          "high": 0.0346
+        },
+        "Hollande": {
           "winProbability": 0.0017,
-          "low": 0.0005,
-          "high": 0.0126
+          "low": 0.0011,
+          "high": 0.0034
         },
         "Le Pen": {
-          "winProbability": 0.9489,
-          "low": 0.7802,
-          "high": 0.9795
+          "winProbability": 0.9086,
+          "low": 0.7195,
+          "high": 0.9403
         },
         "Mélenchon": {
-          "winProbability": 0.0008,
-          "low": 0.0002,
-          "high": 0.0224
+          "winProbability": 0.0019,
+          "low": 0.0004,
+          "high": 0.0225
         },
         "Philippe": {
-          "winProbability": 0.044,
-          "low": 0.0186,
-          "high": 0.1572
+          "winProbability": 0.0601,
+          "low": 0.0389,
+          "high": 0.1621
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0039
+          "winProbability": 0.0059,
+          "low": 0.0042,
+          "high": 0.0198
         }
       }
     },
@@ -934,34 +1186,39 @@
       "date": "2026-10-14",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0038,
-          "low": 0.0009,
-          "high": 0.0198
+          "winProbability": 0.0104,
+          "low": 0.006,
+          "high": 0.0355
         },
         "Glucksmann": {
-          "winProbability": 0.004,
-          "low": 0.0013,
-          "high": 0.028
+          "winProbability": 0.0137,
+          "low": 0.0094,
+          "high": 0.0487
+        },
+        "Hollande": {
+          "winProbability": 0.0012,
+          "low": 0.0009,
+          "high": 0.0027
         },
         "Le Pen": {
-          "winProbability": 0.9527,
-          "low": 0.7849,
-          "high": 0.9826
+          "winProbability": 0.9147,
+          "low": 0.724,
+          "high": 0.9482
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
-          "low": 0.0001,
-          "high": 0.021
+          "winProbability": 0.0017,
+          "low": 0.0002,
+          "high": 0.0209
         },
         "Philippe": {
-          "winProbability": 0.0383,
-          "low": 0.0149,
-          "high": 0.1432
+          "winProbability": 0.053,
+          "low": 0.0314,
+          "high": 0.1503
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0,
-          "high": 0.0031
+          "winProbability": 0.0054,
+          "low": 0.0038,
+          "high": 0.0179
         }
       }
     },
@@ -969,39 +1226,39 @@
       "date": "2026-10-15",
       "candidates": {
         "Attal": {
-          "winProbability": 0.004,
-          "low": 0.0013,
-          "high": 0.0203
+          "winProbability": 0.0106,
+          "low": 0.0066,
+          "high": 0.0345
         },
         "Glucksmann": {
-          "winProbability": 0.0057,
-          "low": 0.0017,
-          "high": 0.0333
+          "winProbability": 0.0162,
+          "low": 0.0096,
+          "high": 0.0573
         },
         "Hollande": {
-          "winProbability": 0.0001,
-          "low": 0,
-          "high": 0.0005
+          "winProbability": 0.0009,
+          "low": 0.0004,
+          "high": 0.0025
         },
         "Le Pen": {
-          "winProbability": 0.9492,
-          "low": 0.7825,
-          "high": 0.9799
+          "winProbability": 0.9105,
+          "low": 0.7178,
+          "high": 0.9459
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
-          "low": 0.0002,
-          "high": 0.0209
+          "winProbability": 0.0015,
+          "low": 0.0003,
+          "high": 0.0199
         },
         "Philippe": {
-          "winProbability": 0.0399,
-          "low": 0.0169,
-          "high": 0.1385
+          "winProbability": 0.0546,
+          "low": 0.0332,
+          "high": 0.1494
         },
         "Retailleau": {
-          "winProbability": 0.0006,
-          "low": 0,
-          "high": 0.0041
+          "winProbability": 0.0057,
+          "low": 0.004,
+          "high": 0.0186
         }
       }
     },
@@ -1009,39 +1266,39 @@
       "date": "2026-10-16",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0038,
-          "low": 0.001,
-          "high": 0.0183
+          "winProbability": 0.01,
+          "low": 0.0056,
+          "high": 0.0327
         },
         "Glucksmann": {
-          "winProbability": 0.0094,
-          "low": 0.0029,
-          "high": 0.0456
+          "winProbability": 0.0209,
+          "low": 0.0128,
+          "high": 0.0681
         },
         "Hollande": {
-          "winProbability": 0.0001,
-          "low": 0,
-          "high": 0.0004
+          "winProbability": 0.0009,
+          "low": 0.0005,
+          "high": 0.0026
         },
         "Le Pen": {
-          "winProbability": 0.9435,
-          "low": 0.7744,
-          "high": 0.9769
+          "winProbability": 0.9058,
+          "low": 0.7104,
+          "high": 0.9421
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
-          "low": 0.0001,
-          "high": 0.0202
+          "winProbability": 0.0014,
+          "low": 0.0003,
+          "high": 0.019
         },
         "Philippe": {
-          "winProbability": 0.042,
-          "low": 0.0189,
-          "high": 0.1375
+          "winProbability": 0.0561,
+          "low": 0.0349,
+          "high": 0.1495
         },
         "Retailleau": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0037
+          "winProbability": 0.0049,
+          "low": 0.0037,
+          "high": 0.0186
         }
       }
     },
@@ -1049,39 +1306,39 @@
       "date": "2026-10-19",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0028,
-          "low": 0.0008,
-          "high": 0.0156
+          "winProbability": 0.0079,
+          "low": 0.005,
+          "high": 0.0297
         },
         "Glucksmann": {
-          "winProbability": 0.0092,
-          "low": 0.0029,
-          "high": 0.0475
+          "winProbability": 0.0198,
+          "low": 0.0122,
+          "high": 0.0706
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0003
+          "winProbability": 0.0007,
+          "low": 0.0005,
+          "high": 0.0021
         },
         "Le Pen": {
-          "winProbability": 0.9494,
-          "low": 0.7825,
-          "high": 0.9801
+          "winProbability": 0.9138,
+          "low": 0.7201,
+          "high": 0.9463
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
+          "winProbability": 0.0014,
           "low": 0.0001,
-          "high": 0.0198
+          "high": 0.0178
         },
         "Philippe": {
-          "winProbability": 0.0376,
-          "low": 0.016,
-          "high": 0.1302
+          "winProbability": 0.0513,
+          "low": 0.0323,
+          "high": 0.1419
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0041
+          "winProbability": 0.005,
+          "low": 0.0035,
+          "high": 0.0178
         }
       }
     },
@@ -1089,39 +1346,39 @@
       "date": "2026-10-21",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0027,
-          "low": 0.0006,
-          "high": 0.0157
+          "winProbability": 0.0084,
+          "low": 0.0055,
+          "high": 0.0279
         },
         "Glucksmann": {
-          "winProbability": 0.0073,
-          "low": 0.0022,
-          "high": 0.0431
+          "winProbability": 0.0176,
+          "low": 0.0119,
+          "high": 0.0642
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0001
+          "winProbability": 0.0006,
+          "low": 0.0003,
+          "high": 0.002
         },
         "Le Pen": {
-          "winProbability": 0.9555,
-          "low": 0.7949,
-          "high": 0.9839
+          "winProbability": 0.9203,
+          "low": 0.7369,
+          "high": 0.9506
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0184
+          "winProbability": 0.0013,
+          "low": 0.0002,
+          "high": 0.0179
         },
         "Philippe": {
-          "winProbability": 0.0334,
-          "low": 0.0131,
-          "high": 0.1244
+          "winProbability": 0.047,
+          "low": 0.0277,
+          "high": 0.1346
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0034
+          "winProbability": 0.0047,
+          "low": 0.0037,
+          "high": 0.0165
         }
       }
     },
@@ -1129,39 +1386,39 @@
       "date": "2026-10-22",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0022,
-          "low": 0.0005,
-          "high": 0.0129
+          "winProbability": 0.0074,
+          "low": 0.0051,
+          "high": 0.0255
         },
         "Glucksmann": {
-          "winProbability": 0.0077,
-          "low": 0.0021,
-          "high": 0.0462
+          "winProbability": 0.0198,
+          "low": 0.0132,
+          "high": 0.0719
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0002
+          "winProbability": 0.0005,
+          "low": 0.0004,
+          "high": 0.0018
         },
         "Le Pen": {
-          "winProbability": 0.9595,
-          "low": 0.8059,
-          "high": 0.9863
+          "winProbability": 0.923,
+          "low": 0.7391,
+          "high": 0.9512
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
-          "low": 0.0001,
-          "high": 0.0191
+          "winProbability": 0.0012,
+          "low": 0.0003,
+          "high": 0.0168
         },
         "Philippe": {
-          "winProbability": 0.0294,
-          "low": 0.0108,
-          "high": 0.1122
+          "winProbability": 0.0435,
+          "low": 0.0267,
+          "high": 0.1287
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0035
+          "winProbability": 0.0047,
+          "low": 0.0032,
+          "high": 0.0161
         }
       }
     },
@@ -1169,39 +1426,39 @@
       "date": "2026-10-29",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0022,
-          "low": 0.0007,
-          "high": 0.0122
+          "winProbability": 0.0067,
+          "low": 0.0044,
+          "high": 0.0245
         },
         "Glucksmann": {
-          "winProbability": 0.0077,
-          "low": 0.0019,
-          "high": 0.0435
+          "winProbability": 0.0183,
+          "low": 0.0119,
+          "high": 0.0694
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0003
+          "winProbability": 0.0005,
+          "low": 0.0003,
+          "high": 0.0015
         },
         "Le Pen": {
-          "winProbability": 0.9612,
-          "low": 0.8115,
-          "high": 0.9868
+          "winProbability": 0.9278,
+          "low": 0.7472,
+          "high": 0.9553
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0199
+          "winProbability": 0.0014,
+          "low": 0.0002,
+          "high": 0.0159
         },
         "Philippe": {
-          "winProbability": 0.0279,
-          "low": 0.0105,
-          "high": 0.1092
+          "winProbability": 0.041,
+          "low": 0.0249,
+          "high": 0.1264
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0034
+          "winProbability": 0.0043,
+          "low": 0.003,
+          "high": 0.0151
         }
       }
     },
@@ -1209,39 +1466,39 @@
       "date": "2026-11-04",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0021,
-          "low": 0.0005,
-          "high": 0.0112
+          "winProbability": 0.0063,
+          "low": 0.0041,
+          "high": 0.0238
         },
         "Glucksmann": {
-          "winProbability": 0.0082,
-          "low": 0.0022,
-          "high": 0.0503
+          "winProbability": 0.0184,
+          "low": 0.0117,
+          "high": 0.073
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0003
+          "winProbability": 0.0004,
+          "low": 0.0004,
+          "high": 0.0015
         },
         "Le Pen": {
-          "winProbability": 0.9608,
-          "low": 0.8102,
-          "high": 0.9866
+          "winProbability": 0.9312,
+          "low": 0.7494,
+          "high": 0.9579
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
+          "winProbability": 0.0011,
           "low": 0.0001,
-          "high": 0.0192
+          "high": 0.0149
         },
         "Philippe": {
-          "winProbability": 0.0277,
-          "low": 0.0105,
-          "high": 0.1054
+          "winProbability": 0.0389,
+          "low": 0.0231,
+          "high": 0.1236
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0034
+          "winProbability": 0.0036,
+          "low": 0.0026,
+          "high": 0.0138
         }
       }
     },
@@ -1249,39 +1506,39 @@
       "date": "2026-11-05",
       "candidates": {
         "Attal": {
-          "winProbability": 0.002,
-          "low": 0.0005,
-          "high": 0.012
+          "winProbability": 0.0063,
+          "low": 0.0038,
+          "high": 0.023
         },
         "Glucksmann": {
-          "winProbability": 0.0064,
-          "low": 0.0016,
-          "high": 0.0452
+          "winProbability": 0.0159,
+          "low": 0.0113,
+          "high": 0.0672
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0003
+          "winProbability": 0.0005,
+          "low": 0.0002,
+          "high": 0.0015
         },
         "Le Pen": {
-          "winProbability": 0.9687,
-          "low": 0.8238,
-          "high": 0.9899
+          "winProbability": 0.9388,
+          "low": 0.7681,
+          "high": 0.9602
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0204
+          "winProbability": 0.0011,
+          "low": 0.0002,
+          "high": 0.0153
         },
         "Philippe": {
-          "winProbability": 0.0219,
-          "low": 0.0079,
-          "high": 0.0949
+          "winProbability": 0.0335,
+          "low": 0.0214,
+          "high": 0.1109
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0035
+          "winProbability": 0.004,
+          "low": 0.0029,
+          "high": 0.014
         }
       }
     },
@@ -1289,39 +1546,39 @@
       "date": "2026-11-10",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0019,
-          "low": 0.0006,
-          "high": 0.0095
+          "winProbability": 0.006,
+          "low": 0.0037,
+          "high": 0.0216
         },
         "Glucksmann": {
-          "winProbability": 0.0059,
-          "low": 0.0018,
-          "high": 0.0416
+          "winProbability": 0.0154,
+          "low": 0.0113,
+          "high": 0.0644
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0001
+          "winProbability": 0.0004,
+          "low": 0.0003,
+          "high": 0.0015
         },
         "Le Pen": {
-          "winProbability": 0.9702,
-          "low": 0.8345,
-          "high": 0.9894
+          "winProbability": 0.9429,
+          "low": 0.7804,
+          "high": 0.964
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
+          "winProbability": 0.0011,
           "low": 0.0001,
-          "high": 0.0213
+          "high": 0.0152
         },
         "Philippe": {
-          "winProbability": 0.0207,
-          "low": 0.0079,
-          "high": 0.09
+          "winProbability": 0.0304,
+          "low": 0.0178,
+          "high": 0.1027
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0029
+          "winProbability": 0.0037,
+          "low": 0.0028,
+          "high": 0.0142
         }
       }
     },
@@ -1329,39 +1586,39 @@
       "date": "2026-11-12",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0018,
-          "low": 0.0004,
-          "high": 0.01
+          "winProbability": 0.0055,
+          "low": 0.0041,
+          "high": 0.0211
         },
         "Glucksmann": {
-          "winProbability": 0.0053,
-          "low": 0.0017,
-          "high": 0.0395
+          "winProbability": 0.0154,
+          "low": 0.0112,
+          "high": 0.0624
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0001
+          "winProbability": 0.0003,
+          "low": 0.0003,
+          "high": 0.0013
         },
         "Le Pen": {
-          "winProbability": 0.9721,
-          "low": 0.8394,
-          "high": 0.9905
+          "winProbability": 0.945,
+          "low": 0.7841,
+          "high": 0.9633
         },
         "Mélenchon": {
-          "winProbability": 0.0006,
-          "low": 0.0001,
-          "high": 0.0215
+          "winProbability": 0.001,
+          "low": 0.0003,
+          "high": 0.0148
         },
         "Philippe": {
-          "winProbability": 0.0196,
-          "low": 0.0072,
-          "high": 0.086
+          "winProbability": 0.0296,
+          "low": 0.0186,
+          "high": 0.1038
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0033
+          "winProbability": 0.0032,
+          "low": 0.0022,
+          "high": 0.0124
         }
       }
     },
@@ -1369,39 +1626,39 @@
       "date": "2026-11-13",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0014,
-          "low": 0.0005,
-          "high": 0.0088
+          "winProbability": 0.0054,
+          "low": 0.0033,
+          "high": 0.0202
         },
         "Glucksmann": {
-          "winProbability": 0.0061,
-          "low": 0.0019,
-          "high": 0.0426
+          "winProbability": 0.0169,
+          "low": 0.0123,
+          "high": 0.0675
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0
+          "winProbability": 0.0003,
+          "low": 0.0002,
+          "high": 0.0011
         },
         "Le Pen": {
-          "winProbability": 0.9723,
-          "low": 0.8424,
-          "high": 0.9908
+          "winProbability": 0.9441,
+          "low": 0.7825,
+          "high": 0.9633
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
+          "winProbability": 0.0009,
           "low": 0.0001,
-          "high": 0.0219
+          "high": 0.0147
         },
         "Philippe": {
-          "winProbability": 0.019,
-          "low": 0.0065,
-          "high": 0.0817
+          "winProbability": 0.0291,
+          "low": 0.0182,
+          "high": 0.1027
         },
         "Retailleau": {
-          "winProbability": 0.0005,
-          "low": 0.0001,
-          "high": 0.0026
+          "winProbability": 0.0032,
+          "low": 0.0026,
+          "high": 0.0113
         }
       }
     },
@@ -1409,39 +1666,39 @@
       "date": "2026-11-16",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0016,
-          "low": 0.0004,
-          "high": 0.0085
+          "winProbability": 0.0049,
+          "low": 0.0036,
+          "high": 0.0197
         },
         "Glucksmann": {
-          "winProbability": 0.0059,
-          "low": 0.0016,
-          "high": 0.0395
+          "winProbability": 0.0151,
+          "low": 0.0107,
+          "high": 0.0653
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0002
+          "winProbability": 0.0003,
+          "low": 0.0002,
+          "high": 0.0008
         },
         "Le Pen": {
-          "winProbability": 0.9733,
-          "low": 0.8467,
-          "high": 0.9907
+          "winProbability": 0.9473,
+          "low": 0.7891,
+          "high": 0.9654
         },
         "Mélenchon": {
-          "winProbability": 0.0007,
+          "winProbability": 0.001,
           "low": 0.0002,
-          "high": 0.0219
+          "high": 0.0142
         },
         "Philippe": {
-          "winProbability": 0.0181,
-          "low": 0.007,
-          "high": 0.0805
+          "winProbability": 0.0286,
+          "low": 0.0181,
+          "high": 0.1005
         },
         "Retailleau": {
-          "winProbability": 0.0004,
-          "low": 0.0001,
-          "high": 0.0028
+          "winProbability": 0.0028,
+          "low": 0.0018,
+          "high": 0.0104
         }
       }
     },
@@ -1449,39 +1706,39 @@
       "date": "2026-11-17",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0017,
-          "low": 0.0004,
-          "high": 0.0078
+          "winProbability": 0.0052,
+          "low": 0.0035,
+          "high": 0.019
         },
         "Glucksmann": {
-          "winProbability": 0.0055,
-          "low": 0.0014,
-          "high": 0.0351
+          "winProbability": 0.015,
+          "low": 0.0098,
+          "high": 0.0601
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0002
+          "winProbability": 0.0002,
+          "low": 0.0001,
+          "high": 0.0009
         },
         "Le Pen": {
-          "winProbability": 0.9726,
-          "low": 0.8517,
-          "high": 0.9906
+          "winProbability": 0.947,
+          "low": 0.7934,
+          "high": 0.9656
         },
         "Mélenchon": {
-          "winProbability": 0.0009,
+          "winProbability": 0.0008,
           "low": 0.0001,
-          "high": 0.0255
+          "high": 0.0161
         },
         "Philippe": {
-          "winProbability": 0.0189,
-          "low": 0.0074,
-          "high": 0.0766
+          "winProbability": 0.0288,
+          "low": 0.0185,
+          "high": 0.0989
         },
         "Retailleau": {
-          "winProbability": 0.0003,
-          "low": 0.0001,
-          "high": 0.0031
+          "winProbability": 0.003,
+          "low": 0.0024,
+          "high": 0.0115
         }
       }
     },
@@ -1489,39 +1746,39 @@
       "date": "2026-11-19",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0017,
-          "low": 0.0004,
-          "high": 0.0087
+          "winProbability": 0.0049,
+          "low": 0.0032,
+          "high": 0.0198
         },
         "Glucksmann": {
-          "winProbability": 0.0052,
-          "low": 0.0014,
-          "high": 0.0344
+          "winProbability": 0.0144,
+          "low": 0.0105,
+          "high": 0.0606
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0002
+          "winProbability": 0.0002,
+          "low": 0.0002,
+          "high": 0.0009
         },
         "Le Pen": {
-          "winProbability": 0.9744,
-          "low": 0.8561,
-          "high": 0.9909
+          "winProbability": 0.9497,
+          "low": 0.795,
+          "high": 0.9676
         },
         "Mélenchon": {
-          "winProbability": 0.0008,
-          "low": 0.0002,
-          "high": 0.027
+          "winProbability": 0.0009,
+          "low": 0.0003,
+          "high": 0.018
         },
         "Philippe": {
-          "winProbability": 0.0176,
-          "low": 0.0071,
-          "high": 0.0715
+          "winProbability": 0.0272,
+          "low": 0.0165,
+          "high": 0.0963
         },
         "Retailleau": {
-          "winProbability": 0.0002,
-          "low": 0,
-          "high": 0.0021
+          "winProbability": 0.0026,
+          "low": 0.0018,
+          "high": 0.0095
         }
       }
     },
@@ -1529,39 +1786,39 @@
       "date": "2026-11-24",
       "candidates": {
         "Attal": {
-          "winProbability": 0.0017,
-          "low": 0.0004,
-          "high": 0.0087
+          "winProbability": 0.0047,
+          "low": 0.0034,
+          "high": 0.0193
         },
         "Glucksmann": {
-          "winProbability": 0.0052,
-          "low": 0.0014,
-          "high": 0.0344
+          "winProbability": 0.0138,
+          "low": 0.0105,
+          "high": 0.0607
         },
         "Hollande": {
-          "winProbability": 0,
-          "low": 0,
-          "high": 0.0002
+          "winProbability": 0.0002,
+          "low": 0.0002,
+          "high": 0.0008
         },
         "Le Pen": {
-          "winProbability": 0.9744,
-          "low": 0.8561,
-          "high": 0.9909
+          "winProbability": 0.9515,
+          "low": 0.7976,
+          "high": 0.9678
         },
         "Mélenchon": {
           "winProbability": 0.0008,
-          "low": 0.0002,
-          "high": 0.027
+          "low": 0.0003,
+          "high": 0.0166
         },
         "Philippe": {
-          "winProbability": 0.0176,
-          "low": 0.0071,
-          "high": 0.0715
+          "winProbability": 0.0264,
+          "low": 0.016,
+          "high": 0.095
         },
         "Retailleau": {
-          "winProbability": 0.0002,
-          "low": 0,
-          "high": 0.0021
+          "winProbability": 0.0025,
+          "low": 0.0018,
+          "high": 0.0101
         }
       }
     }

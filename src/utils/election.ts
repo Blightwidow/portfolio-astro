@@ -7,6 +7,7 @@ export interface ElectionForecast {
   waveCount: number;
   scenarioCount: number;
   droppedShare: number;
+  imputedShare: number;
   candidates: CandidateForecast[];
   duels: DuelForecast[];
   sensitivity: SensitivityCell[];

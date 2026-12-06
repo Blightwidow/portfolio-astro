@@ -19,6 +19,7 @@
     "rename-photos-sequential": "bun scripts/rename-photos-sequential.ts",
     "test": "bun test scripts",
     "election:update": "bun scripts/election-2027/update.ts",
+    "election:backtest": "bun scripts/election-2027/backtest.ts",
     "format:write": "oxfmt src scripts",
     "roll-mapping:hash": "bun scripts/roll-mapping/cli.ts hash",
     "roll-mapping:verify": "bun scripts/roll-mapping/cli.ts verify"

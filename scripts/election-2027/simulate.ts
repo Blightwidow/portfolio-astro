@@ -6,11 +6,30 @@ export const ELIGIBILITY_DATE = "2026-07-08";
 export const LE_PEN = "Le Pen";
 export const HALF_LIFE_DAYS = 30;
 export const DEGREES_OF_FREEDOM = 5;
-export const CENTRAL_ERROR_SCALE = 0.1;
-/** Points, runoff share about six months out. */
+/** First round of the 2027 election, set by the Conseil des ministres on 1 July 2026. */
+export const ELECTION_DATE = "2027-04-18";
+/** Polling error and consolidation are specified at this distance from the first round, and scale with it. */
+export const REFERENCE_HORIZON_MONTHS = 6;
+const MINIMUM_HORIZON_MONTHS = 1;
+const MAXIMUM_HORIZON_MONTHS = 24;
+const DAYS_PER_MONTH = 30.44;
+/**
+ * First-round error, as a fraction of sqrt(share * (1 - share)), at the reference horizon. Chosen so the
+ * 5-95% band of a candidate's share holds the real result about nine times in ten when replayed on 2017
+ * and 2022 at 3, 6 and 12 months out (`bun run election:backtest`); 0.10 held it two times in three.
+ */
+export const CENTRAL_ERROR_SCALE = 0.25;
+/**
+ * Exponent added to every share (share ** (1 + c), renormalised) at the reference horizon: fragmented
+ * fields consolidate behind the leaders as the campaign narrows, so small candidates fade.
+ */
+export const CONSOLIDATION = 0.15;
+/** Points, runoff share at the reference horizon. */
 export const RUNOFF_ERROR_STANDARD_DEVIATION = 4.5;
+/** A runoff pairing no poll covers is estimated through common opponents, with this much extra uncertainty. */
+export const IMPUTED_RUNOFF_ERROR_MULTIPLIER = 1.5;
 export const RUNOFF_CORRELATION_WITH_LE_PEN = 0.5;
-/** Pairings with fewer runoff polls are dropped from the simulations. */
+/** Pairings with fewer runoff polls are estimated through common opponents instead of averaged directly. */
 export const MINIMUM_RUNOFF_POLLS = 3;
 export const SIMULATIONS = 200_000;
 export const SEED = 2027;
@@ -20,8 +39,15 @@ const DAY_IN_MILLISECONDS = 86_400_000;
 
 export interface SimulationSettings {
   asOf: string;
+  /** First poll date taken into account; defaults to the day Le Pen's candidacy was confirmed. */
+  windowStart?: string;
+  /** First round the forecast looks towards; sets how far out `asOf` is. */
+  electionDate?: string;
   errorScale?: number;
+  consolidation?: number;
   runoffErrorStandardDeviation?: number;
+  /** Points by which the first-round polls are assumed to overstate Le Pen. */
+  lePenFirstRoundBias?: number;
   /** Points by which the runoff polls are assumed to overstate Le Pen. */
   lePenRunoffBias?: number;
   simulations?: number;
@@ -49,7 +75,10 @@ export interface SimulationResult {
   candidates: CandidateResult[];
   duels: DuelResult[];
   runoffAverages: Map<string, number>;
+  /** Share of runs with no estimate at all for their runoff pairing, which are left out. */
   droppedShare: number;
+  /** Share of the kept runs whose runoff pairing was estimated through common opponents. */
+  imputedShare: number;
   waveCount: number;
   scenarioCount: number;
 }
@@ -59,21 +88,26 @@ export function recencyWeight(date: string, asOf: string): number {
   return 0.5 ** (ageDays / HALF_LIFE_DAYS);
 }
 
-const isInWindow = (date: string, asOf: string) => date >= ELIGIBILITY_DATE && date <= asOf;
-const pairingKey = (candidateA: string, candidateB: string) => `${candidateA}|${candidateB}`;
+const isInWindow = (date: string, asOf: string, windowStart: string) =>
+  date >= windowStart && date <= asOf;
+export const pairingKey = (candidateA: string, candidateB: string) => `${candidateA}|${candidateB}`;
 
 /**
  * One row per first-round scenario, shares normalised to 1. A poll wave (one pollster, one date) is
  * weighted by recency and split evenly between its scenarios, so a firm testing six lists does not
  * count six times.
  */
-export function loadScenarios(firstRound: FirstRoundRow[], asOf: string) {
+export function loadScenarios(
+  firstRound: FirstRoundRow[],
+  asOf: string,
+  windowStart = ELIGIBILITY_DATE,
+) {
   const scenarioRows = new Map<
     string,
     { wave: string; date: string; shares: Map<string, number> }
   >();
   for (const row of firstRound) {
-    if (!isInWindow(row.date, asOf)) continue;
+    if (!isInWindow(row.date, asOf, windowStart)) continue;
     const scenario = scenarioRows.get(row.poll) ?? {
       wave: `${row.pollster} ${row.date}`,
       date: row.date,
@@ -104,19 +138,29 @@ export function loadScenarios(firstRound: FirstRoundRow[], asOf: string) {
   return { candidates, shares, weights, waveCount: scenariosPerWave.size };
 }
 
-/** Recency-weighted share of the first-named candidate, keyed both ways round, for pairings with enough polls. */
-export function runoffAverages(secondRound: SecondRoundRow[], asOf: string): Map<string, number> {
+export interface RunoffEvidence {
+  /** Recency-weighted share of the first candidate of the key, in points. */
+  share: number;
+  pollCount: number;
+}
+
+/** Recency-weighted share of the first-named candidate, keyed both ways round, for every polled pairing. */
+export function runoffEvidence(
+  secondRound: SecondRoundRow[],
+  asOf: string,
+  windowStart = ELIGIBILITY_DATE,
+): Map<string, RunoffEvidence> {
   const groups = new Map<string, SecondRoundRow[]>();
   for (const row of secondRound) {
-    if (!isInWindow(row.date, asOf)) continue;
+    if (!isInWindow(row.date, asOf, windowStart)) continue;
     const key = pairingKey(row.candidateA, row.candidateB);
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
 
-  const averages = new Map<string, number>();
+  const evidence = new Map<string, RunoffEvidence>();
   for (const rows of groups.values()) {
     const first = rows[0];
-    if (!first || rows.length < MINIMUM_RUNOFF_POLLS) continue;
+    if (!first) continue;
     let weightedShare = 0;
     let totalWeight = 0;
     for (const row of rows) {
@@ -125,10 +169,95 @@ export function runoffAverages(secondRound: SecondRoundRow[], asOf: string): Map
       totalWeight += weight;
     }
     const share = (weightedShare / totalWeight) * 100;
-    averages.set(pairingKey(first.candidateA, first.candidateB), share);
-    averages.set(pairingKey(first.candidateB, first.candidateA), 100 - share);
+    const pollCount = rows.length;
+    evidence.set(pairingKey(first.candidateA, first.candidateB), { share, pollCount });
+    evidence.set(pairingKey(first.candidateB, first.candidateA), { share: 100 - share, pollCount });
   }
+  return evidence;
+}
+
+/** Recency-weighted share of the first-named candidate, keyed both ways round, for pairings with enough polls. */
+export function runoffAverages(
+  secondRound: SecondRoundRow[],
+  asOf: string,
+  windowStart = ELIGIBILITY_DATE,
+): Map<string, number> {
+  const averages = new Map<string, number>();
+  for (const [key, { share, pollCount }] of runoffEvidence(secondRound, asOf, windowStart))
+    if (pollCount >= MINIMUM_RUNOFF_POLLS) averages.set(key, share);
   return averages;
+}
+
+const logit = (share: number) => {
+  const bounded = Math.min(Math.max(share, 1), 99);
+  return Math.log(bounded / (100 - bounded));
+};
+const inverseLogit = (value: number) => 100 / (1 + Math.exp(-value));
+
+/**
+ * Share of `candidateA` against `candidateB` when no pairing average exists, from the polls that do
+ * exist. Odds multiply through a common opponent (A beats C by x, B beats C by y, so A beats B by
+ * x / y), and every such path is averaged, weighted by its thinner leg. A poll or two on the pairing
+ * itself counts as one more path.
+ */
+export function imputeRunoffShare(
+  candidateA: string,
+  candidateB: string,
+  evidence: Map<string, RunoffEvidence>,
+): number | undefined {
+  const opponentsOf = (candidate: string) =>
+    [...evidence.keys()]
+      .filter((key) => key.startsWith(`${candidate}|`))
+      .map((key) => key.slice(candidate.length + 1));
+  const opponentsOfB = new Set(opponentsOf(candidateB));
+  let weightedLogit = 0;
+  let totalWeight = 0;
+
+  for (const opponent of opponentsOf(candidateA)) {
+    if (opponent === candidateB || !opponentsOfB.has(opponent)) continue;
+    const againstA = evidence.get(pairingKey(candidateA, opponent));
+    const againstB = evidence.get(pairingKey(candidateB, opponent));
+    if (!againstA || !againstB) continue;
+    const weight = Math.min(againstA.pollCount, againstB.pollCount);
+    weightedLogit += (logit(againstA.share) - logit(againstB.share)) * weight;
+    totalWeight += weight;
+  }
+  const direct = evidence.get(pairingKey(candidateA, candidateB));
+  if (direct) {
+    weightedLogit += logit(direct.share) * direct.pollCount;
+    totalWeight += direct.pollCount;
+  }
+  return totalWeight === 0 ? undefined : inverseLogit(weightedLogit / totalWeight);
+}
+
+/** sqrt of the distance to the first round over the reference distance: error grows with the time left. */
+export function horizonScale(asOf: string, electionDate: string): number {
+  const months =
+    (Date.parse(electionDate) - Date.parse(asOf)) / DAY_IN_MILLISECONDS / DAYS_PER_MONTH;
+  const clamped = Math.min(Math.max(months, MINIMUM_HORIZON_MONTHS), MAXIMUM_HORIZON_MONTHS);
+  return Math.sqrt(clamped / REFERENCE_HORIZON_MONTHS);
+}
+
+/**
+ * Scenario shares after the two systematic adjustments, before any noise: the polls' assumed Le Pen
+ * overstatement comes off her share, then consolidation squeezes small candidates, and each row is
+ * renormalised.
+ */
+export function adjustShares(
+  shares: Float64Array[],
+  lePenIndex: number,
+  lePenFirstRoundBias: number,
+  consolidationExponent: number,
+): Float64Array[] {
+  return shares.map((row) => {
+    const adjusted = Float64Array.from(row, (share, index) => {
+      const debiased =
+        index === lePenIndex ? Math.max(share - lePenFirstRoundBias / 100, 0) : share;
+      return debiased ** (1 + consolidationExponent);
+    });
+    const total = adjusted.reduce((sum, share) => sum + share, 0);
+    return total > 0 ? adjusted.map((share) => share / total) : adjusted;
+  });
 }
 
 /** Linear interpolation between closest ranks, as numpy does by default. */
@@ -148,24 +277,39 @@ export function simulate(
 ): SimulationResult {
   const {
     asOf,
-    errorScale = CENTRAL_ERROR_SCALE,
-    runoffErrorStandardDeviation = RUNOFF_ERROR_STANDARD_DEVIATION,
+    windowStart = ELIGIBILITY_DATE,
+    electionDate = ELECTION_DATE,
+    errorScale: referenceErrorScale = CENTRAL_ERROR_SCALE,
+    consolidation = CONSOLIDATION,
+    runoffErrorStandardDeviation:
+      referenceRunoffErrorStandardDeviation = RUNOFF_ERROR_STANDARD_DEVIATION,
+    lePenFirstRoundBias = 0,
     lePenRunoffBias = 0,
     simulations = SIMULATIONS,
   } = settings;
   // A fresh generator per run: every setting sees the same draws, so differences come from the setting alone.
   const random = createRandom(SEED, DEGREES_OF_FREEDOM);
-  const { candidates, shares, weights, waveCount } = loadScenarios(firstRound, asOf);
+  const loaded = loadScenarios(firstRound, asOf, windowStart);
+  const { candidates, weights, waveCount } = loaded;
   const lePenIndex = candidates.indexOf(LE_PEN);
   if (lePenIndex === -1) throw new Error(`No first-round scenario includes ${LE_PEN} by ${asOf}`);
-  const averages = runoffAverages(secondRound, asOf);
+  const scale = horizonScale(asOf, electionDate);
+  const errorScale = referenceErrorScale * scale;
+  const runoffErrorStandardDeviation = referenceRunoffErrorStandardDeviation * scale;
+  const shares = adjustShares(
+    loaded.shares,
+    lePenIndex,
+    lePenFirstRoundBias,
+    consolidation * scale ** 2,
+  );
+  const evidence = runoffEvidence(secondRound, asOf, windowStart);
+  const averages = runoffAverages(secondRound, asOf, windowStart);
+  const imputedAverages = new Map<string, number | undefined>();
 
   const candidateCount = candidates.length;
   const cumulativeWeights = new Float64Array(weights.length);
   weights.reduce((sum, weight, index) => (cumulativeWeights[index] = sum + weight), 0);
 
-  const independentStandardDeviation =
-    runoffErrorStandardDeviation * Math.sqrt(1 - RUNOFF_CORRELATION_WITH_LE_PEN ** 2);
   const lePenFirstRoundStandardDeviation =
     errorScale * Math.sqrt(LE_PEN_REFERENCE_SHARE * (1 - LE_PEN_REFERENCE_SHARE)) * 100;
 
@@ -179,6 +323,7 @@ export function simulate(
   >();
   const noisy = new Float64Array(candidateCount);
   let dropped = 0;
+  let imputed = 0;
 
   for (let simulation = 0; simulation < simulations; simulation += 1) {
     const base = shares[random.pick(cumulativeWeights)];
@@ -204,27 +349,38 @@ export function simulate(
         secondIndex = index;
       }
     }
-    const runoffNoise = random.studentT() * independentStandardDeviation;
+    const rawRunoffNoise = random.studentT();
 
     const candidateA = candidates[firstIndex] ?? "";
     const candidateB = candidates[secondIndex] ?? "";
-    const meanA = averages.get(pairingKey(candidateA, candidateB));
+    const key = pairingKey(candidateA, candidateB);
+    let meanA = averages.get(key);
+    let uncertaintyMultiplier = 1;
     if (meanA === undefined) {
-      dropped += 1; // untested or low-confidence pairing
-      continue;
+      if (!imputedAverages.has(key))
+        imputedAverages.set(key, imputeRunoffShare(candidateA, candidateB, evidence));
+      meanA = imputedAverages.get(key);
+      if (meanA === undefined) {
+        dropped += 1; // no poll links the pairing to anything
+        continue;
+      }
+      imputed += 1;
+      uncertaintyMultiplier = IMPUTED_RUNOFF_ERROR_MULTIPLIER;
     }
+    const runoffDeviation = runoffErrorStandardDeviation * uncertaintyMultiplier;
 
-    let shift = runoffNoise;
+    let shift =
+      rawRunoffNoise * runoffDeviation * Math.sqrt(1 - RUNOFF_CORRELATION_WITH_LE_PEN ** 2);
     if (candidateA === LE_PEN || candidateB === LE_PEN) {
       const lePenSurprisePoints = ((noisy[lePenIndex] ?? 0) - (base[lePenIndex] ?? 0)) * 100;
       const correlated =
-        (RUNOFF_CORRELATION_WITH_LE_PEN * runoffErrorStandardDeviation * lePenSurprisePoints) /
+        (RUNOFF_CORRELATION_WITH_LE_PEN * runoffDeviation * lePenSurprisePoints) /
         lePenFirstRoundStandardDeviation;
       const towardsA =
         candidateB === LE_PEN ? -correlated + lePenRunoffBias : correlated - lePenRunoffBias;
       shift += towardsA;
     } else {
-      shift += random.studentT() * runoffErrorStandardDeviation * RUNOFF_CORRELATION_WITH_LE_PEN;
+      shift += random.studentT() * runoffDeviation * RUNOFF_CORRELATION_WITH_LE_PEN;
     }
     const aWins = meanA + shift > 50;
 
@@ -273,6 +429,7 @@ export function simulate(
     duels,
     runoffAverages: averages,
     droppedShare: dropped / simulations,
+    imputedShare: imputed / kept,
     waveCount,
     scenarioCount: shares.length,
   };

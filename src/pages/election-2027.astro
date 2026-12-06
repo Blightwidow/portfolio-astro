@@ -5,13 +5,18 @@ import MultiLineChart from "../components/MultiLineChart.astro";
 import BulletinLayout from "../layouts/BulletinLayout.astro";
 import {
   CENTRAL_ERROR_SCALE,
+  CONSOLIDATION,
   DEGREES_OF_FREEDOM,
+  ELECTION_DATE,
   ELIGIBILITY_DATE,
   HALF_LIFE_DAYS,
+  IMPUTED_RUNOFF_ERROR_MULTIPLIER,
   MINIMUM_RUNOFF_POLLS,
+  REFERENCE_HORIZON_MONTHS,
   RUNOFF_CORRELATION_WITH_LE_PEN,
   RUNOFF_ERROR_STANDARD_DEVIATION,
   SIMULATIONS,
+  horizonScale,
 } from "../../scripts/election-2027/simulate";
 import { formatDate } from "../utils/date";
 import { forecast, formatProbability, getFavourite, getHistorySeries, getSensitivityRange } from "../utils/election";
@@ -26,10 +31,8 @@ const PORTRAITS: Record<string, { fullName: string; image: ImageMetadata; credit
   },
 };
 
-/** The first round has no official date yet; April is all that is known. */
-const FIRST_ROUND_MONTH = "2027-04-01";
 const asOf = new Date(forecast.asOf);
-const monthsToGo = Math.round((Date.parse(FIRST_ROUND_MONTH) - asOf.getTime()) / (30.44 * 86_400_000));
+const monthsToGo = Math.round((Date.parse(ELECTION_DATE) - asOf.getTime()) / (30.44 * 86_400_000));
 const updatedLabel = asOf.toLocaleDateString("en-GB", {
   day: "numeric",
   month: "long",
@@ -58,8 +61,11 @@ const largestOverstatement = Math.max(...forecast.sensitivity.map((cell) => cell
 /** 95th percentile of a unit-variance Student-t with 5 degrees of freedom: half of a 90% range. */
 const STUDENT_T_90_HALF_WIDTH = 1.56;
 const exampleShare = favourite.firstRoundMean / 100;
+const horizon = horizonScale(forecast.asOf, ELECTION_DATE);
+const currentErrorScale = CENTRAL_ERROR_SCALE * horizon;
+const currentRunoffError = RUNOFF_ERROR_STANDARD_DEVIATION * horizon;
 const exampleRange = Math.round(
-  STUDENT_T_90_HALF_WIDTH * CENTRAL_ERROR_SCALE * Math.sqrt(exampleShare * (1 - exampleShare)) * 100,
+  STUDENT_T_90_HALF_WIDTH * currentErrorScale * Math.sqrt(exampleShare * (1 - exampleShare)) * 100,
 );
 const toPercent = (probability: number) => `${(probability * 100).toFixed(1)}%`;
 ---
@@ -201,7 +207,14 @@ const toPercent = (probability: number) => `${(probability * 100).toFixed(1)}%`;
                 favourite.firstRoundMean
               }% that is roughly ±{exampleRange} points nine times out of ten. Shares are then rescaled to 100%.
             </p>
-            <p class="formula">σ = <var>k</var> · √(<var>p</var>(1 − <var>p</var>)), <var>k</var> = {CENTRAL_ERROR_SCALE}</p>
+            <p>
+              The error grows with the time left: <var>k</var> is {CENTRAL_ERROR_SCALE} six months before the vote and scales
+              with the square root of the months to go, which makes it {currentErrorScale.toFixed(2)} today. Before the noise,
+              every share is also squeezed towards the leaders (raised to the power 1 + {(CONSOLIDATION * horizon ** 2).toFixed(2)}),
+              because crowded fields thin out as the campaign narrows. I picked both from replays on the 2017 and 2022
+              elections, so that a candidate's final score lands inside the stated range nine times out of ten.
+            </p>
+            <p class="formula">σ = <var>k</var> · √(<var>p</var>(1 − <var>p</var>)), <var>k</var> = {currentErrorScale.toFixed(2)}</p>
           </div>
         </li>
         <li>
@@ -209,8 +222,8 @@ const toPercent = (probability: number) => `${(probability * 100).toFixed(1)}%`;
           <div>
             <strong>Runoff</strong>
             <p>
-              The top two start from their recency-weighted head-to-head average, plus a {RUNOFF_ERROR_STANDARD_DEVIATION}-point
-              error that is {RUNOFF_CORRELATION_WITH_LE_PEN * 100}% correlated with how far {favourite.candidate} beat or missed
+              The top two start from their recency-weighted head-to-head average, plus a {currentRunoffError.toFixed(1)}-point
+              error ({RUNOFF_ERROR_STANDARD_DEVIATION} points {REFERENCE_HORIZON_MONTHS} months out, scaled the same way) that is {RUNOFF_CORRELATION_WITH_LE_PEN * 100}% correlated with how far {favourite.candidate} beat or missed
               her first-round polls: if the polls miss her once, they probably miss twice.
             </p>
           </div>
@@ -220,9 +233,10 @@ const toPercent = (probability: number) => `${(probability * 100).toFixed(1)}%`;
           <div>
             <strong>Untested duels</strong>
             <p>
-              A pairing with fewer than {MINIMUM_RUNOFF_POLLS} runoff polls has no reliable starting point, so runs that reach
-              it are dropped and the probabilities are computed on the rest ({formatProbability(forecast.droppedShare)} of runs
-              today).
+              A pairing with fewer than {MINIMUM_RUNOFF_POLLS} runoff polls has no reliable average. It is estimated through
+              common opponents instead (if A beats C by 60-40 and B beats C by 55-45, A should beat B), with the error
+              multiplied by {IMPUTED_RUNOFF_ERROR_MULTIPLIER}. That covers {formatProbability(forecast.imputedShare)} of runs today. Runs whose
+              pairing no poll connects to anything are dropped ({formatProbability(forecast.droppedShare)}).
             </p>
           </div>
         </li>
@@ -235,8 +249,8 @@ const toPercent = (probability: number) => `${(probability * 100).toFixed(1)}%`;
             sizes above are my assumptions, not values computed from sample sizes.
           </li>
           <li>
-            Dropping untested duels slightly favours {favourite.candidate}: the runs that disappear are mostly ones where she
-            misses the runoff.
+            Dropping the duels no poll connects to anything slightly favours {favourite.candidate}: the runs that disappear
+            are mostly ones where she misses the runoff.
           </li>
           <li>There is no correction for pollster house effects, and the model assumes she will be on the ballot.</li>
         </ul>

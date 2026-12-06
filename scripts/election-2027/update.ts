@@ -21,8 +21,8 @@ const FIRST_ROUND_PATH = join(DATA_DIRECTORY, "polls-first-round.json");
 const SECOND_ROUND_PATH = join(DATA_DIRECTORY, "polls-second-round.json");
 const FORECAST_PATH = join(DATA_DIRECTORY, "forecast.json");
 
-const LOW_ERROR_SCALE = 0.05;
-const HIGH_ERROR_SCALE = 0.15;
+const LOW_ERROR_SCALE = 0.15;
+const HIGH_ERROR_SCALE = 0.35;
 const SENSITIVITY_RUNOFF_ERRORS = [3, RUNOFF_ERROR_STANDARD_DEVIATION, 6, 8];
 const SENSITIVITY_OVERSTATEMENTS = [0, 2, 4];
 /** Candidates tested in fewer scenarios are left out of the table. */
@@ -180,6 +180,7 @@ async function main() {
     waveCount: central.waveCount,
     scenarioCount: central.scenarioCount,
     droppedShare: roundProbability(central.droppedShare),
+    imputedShare: roundProbability(central.imputedShare),
     candidates,
     duels: central.duels.map((duel) => ({
       candidates: duel.candidates,

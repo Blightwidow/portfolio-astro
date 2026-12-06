@@ -1,7 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import { parse } from "node-html-parser";
 
-import { cleanText, expandGrid, parseDate, parsePolls, parseValue, surname } from "./parse-polls";
+import {
+  cleanText,
+  expandGrid,
+  parseDate,
+  parsePolls,
+  parseRowDate,
+  parseValue,
+  surname,
+} from "./parse-polls";
 
 describe("parseDate", () => {
   test("uses the last day of a fieldwork range", () => {
@@ -26,6 +34,24 @@ describe("parseDate", () => {
 
   test("rejects impossible days", () => {
     expect(parseDate("31 septembre", 2026)).toBeUndefined();
+  });
+});
+
+describe("parseRowDate", () => {
+  test("borrows the month and year from the caption when the row gives only days", () => {
+    expect(parseRowDate("du 17 au 19", "Mars 2017", 2026)).toBe("2017-03-19");
+  });
+
+  test("borrows only the year when the row names the month", () => {
+    expect(parseRowDate("28-31 décembre", "Décembre 2021", 2026)).toBe("2021-12-31");
+  });
+
+  test("falls back to the default year without a caption", () => {
+    expect(parseRowDate("25-29 septembre", "", 2026)).toBe("2026-09-29");
+  });
+
+  test("rejects a row with no month and no caption", () => {
+    expect(parseRowDate("du 17 au 19", "", 2026)).toBeUndefined();
   });
 });
 
@@ -114,5 +140,46 @@ describe("parsePolls", () => {
       candidateB: "Le Pen",
       valueB: 57,
     });
+  });
+});
+
+describe("parsePolls on the page of a past election", () => {
+  const html = `
+    <h2>Sondages concernant le second tour</h2><h3>Sondages entre Emmanuel Macron et Marine Le Pen</h3>
+    <h4>Sondages effectués avant le premier tour</h4>
+    <table>
+      <tr><th>Sondeur</th><th>Date</th><th>Échantillon</th><th>Abstention</th><th></th><th></th></tr>
+      <tr><th>Sondeur</th><th>Date</th><th>Échantillon</th><th>Abstention</th><th>Emmanuel Macron</th><th>Marine Le Pen</th></tr>
+      <tr><td>Ifop</td><td>7-8 avril 2017</td><td>1 800</td><td>25 %</td><td>60</td><td>40</td></tr>
+    </table>
+    <h4>Sondages effectués après le premier tour</h4>
+    <table>
+      <tr><th>Sondeur</th><th>Date</th><th>Échantillon</th><th>Abstention</th><th>Emmanuel Macron</th><th>Marine Le Pen</th></tr>
+      <tr><td>Ifop</td><td>25-26 avril 2017</td><td>1 800</td><td>25 %</td><td>62</td><td>38</td></tr>
+    </table>
+    <h2>Sondages concernant le premier tour</h2>
+    <table>
+      <caption>Mars 2017</caption>
+      <tr><th>Sondeur</th><th>Date</th><th>Échantillon</th><th>Macron (EM)</th><th>Le Pen (FN)</th><th>Fillon (LR)</th></tr>
+      <tr><td>Elabe</td><td>du 17 au 19</td><td>3 010</td><td>25</td><td>26</td><td>18</td></tr>
+    </table>`;
+  const { firstRound, secondRound } = parsePolls(html, { electionYear: 2017 });
+
+  test("reads runoff candidates from the last two columns when headers carry no party", () => {
+    expect(secondRound).toHaveLength(1);
+    expect(secondRound[0]).toMatchObject({
+      candidateA: "Emmanuel Macron",
+      valueA: 60,
+      candidateB: "Marine Le Pen",
+      valueB: 40,
+    });
+  });
+
+  test("skips runoff polls taken after the first round", () => {
+    expect(secondRound.map((row) => row.date)).toEqual(["2017-04-08"]);
+  });
+
+  test("dates a first-round row from the caption month", () => {
+    expect(firstRound[0]?.date).toBe("2017-03-19");
   });
 });
